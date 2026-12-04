@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeiro Accordion</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 60px 16px;
+      background-color: #101018;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .accordion {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .item {
+      margin-bottom: 8px;
+    }
+
+    .pergunta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px;
+      background-color: #2a2a38;
+      color: white;
+      border: none;
+      font-size: 20px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .pergunta:hover {
+      background-color: #3b3b4f;
+    }
+
+    .pergunta span {
+      font-size: 30px;
+      color: #a78bfa;
+      margin-left: 16px;
+    }
+
+    .resposta {
+      display: none;
+      padding: 22px;
+      margin-top: 1px;
+      background-color: #2a2a38;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    
+    .item.aberto .resposta {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accordion">
+    <div class="item">
+      <button class="pergunta">Por que meu código não funciona? <span>+</span></button>
+      <div class="resposta">Faltou um ponto e vírgula. Ou você não salvou o arquivo. Geralmente é não ter salvado.</div>
+    </div>
+
+    <div class="item">
+      <button class="pergunta">Por que meu código funciona? <span>+</span></button>
+      <div class="resposta">Ninguém sabe. Não encoste em nada e faça um commit agora.</div>
+    </div>
+
+    <div class="item">
+      <button class="pergunta">Quando vou começar o trabalho? <span>+</span></button>
+      <div class="resposta">Com bastante antecedência: pelo menos umas três horas antes do prazo.</div>
+    </div>
+
+    <div class="item">
+      <button class="pergunta">Como sobreviver ao segundo período? <span>+</span></button>
+      <div class="resposta">Café, grupo de estudos e um colega que entendeu ponteiros.</div>
+    </div>
+  </div>
+
+  <script>
+    const botoes = document.querySelectorAll(".pergunta");
+
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        const item = botao.parentElement;
+        const sinal = botao.querySelector("span");
+
+        item.classList.toggle("aberto");
+
+        
+        if (item.classList.contains("aberto")) {
+          sinal.textContent = "−";
+        } else {
+          sinal.textContent = "+";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
